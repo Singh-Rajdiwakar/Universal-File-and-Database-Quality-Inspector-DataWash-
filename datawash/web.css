@@ -1,0 +1,259 @@
+/* App shell. All icons, artwork and type are served locally. */
+:root {
+  --ink:#1e2640; --sub:#626879; --line:#e3e4e7; --blue:#1e2640;
+  --card-shadow:0 6px 20px #17357207, 0 1px 3px #17357205;
+  --ui:DGInter,Inter,"Segoe UI",Arial,sans-serif;
+  --pad:24px; --drop:283px; --row:71px; --gap:17px; --nav:66px;
+}
+header[data-testid="stHeader"] {display:none}
+.stApp {background:#f6f6f5; color:var(--ink)}
+.stMainBlockContainer {max-width:1192px; padding:0 36px 36px}
+.stApp, .stApp :is(p,input,button,label,textarea,select,summary),
+[data-testid=stDialog] {font-family:var(--ui)}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button {
+  color:var(--ink); background:white; border:1px solid #d2ddec; min-height:41px;
+  padding:8px 17px; border-radius:10px; box-shadow:0 1px 2px #14337208;
+  transition:background .16s,border-color .16s,box-shadow .16s;
+}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button p {
+  font-size:14px; font-weight:600; line-height:1.4; letter-spacing:-.18px;
+}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button:not(:disabled):hover {
+  color:#855019; background:#fffbf5; border-color:#dc9750;
+}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button[kind=primary] {
+  color:#fff; background:var(--blue); border-color:var(--blue); box-shadow:0 2px 4px #1e26401a;
+}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button[kind=primary]:not(:disabled):hover {
+  background:#323d5f; color:white; border-color:#323d5f; box-shadow:0 3px 10px #1e58fb30;
+}
+.stApp .stButton button:disabled, .stApp .stButton button[kind=primary]:disabled {
+  background:#eeeff2; color:#73798a; border-color:transparent; box-shadow:none; opacity:1;
+}
+.stApp button:focus-visible, .stApp summary:focus-visible {outline:3px solid #dc9750; outline-offset:2px}
+.st-key-top {
+  position:relative; min-height:var(--nav); column-gap:20px; margin-bottom:6px;
+  background:white; box-shadow:0 0 0 100vmax white;
+  clip-path:inset(0 -100vmax -1px);
+}
+.st-key-top:before {
+  content:""; position:absolute; left:0; bottom:0; width:100%; height:1px; box-shadow:0 0 0 100vmax #e4e5e9; clip-path:inset(0 -100vmax);
+  background:#e4e5e9; pointer-events:none;
+}
+.st-key-top .dg .session {
+  display:flex; align-items:center; padding:1px 21px 1px 0; gap:9px; border-right:1px solid #e4e5e9;
+  color:var(--sub); font-size:14px; white-space:nowrap;
+}
+.dg .session .dot {color:#489465; width:9px; height:9px}
+.st-key-top .dg .product {padding:2px 0 2px 20px; font-size:14px; margin-left:12px}
+.stApp .st-key-guide button, .stApp .st-key-guide button:not(:disabled):hover {
+  background:none; border:none; box-shadow:none; padding:7px 3px; gap:10px;
+}
+.st-key-guide button:before, .st-key-source_mode button p:before,
+.st-key-incoming [data-testid=stBaseButton-secondary]:before {
+  content:""; display:inline-block; width:20px; height:20px; background:currentColor;
+  mask:var(--icon) center / contain no-repeat; flex:none;
+}
+.st-key-guide button:before {--icon:var(--icon-book); color:#40516b}
+.st-key-import_grid > [data-testid=stLayoutWrapper] > [data-testid=stHorizontalBlock] {gap:24px}
+
+/* Keep native file selection, keyboard interaction and drag/drop. The nested
+   optional reference uploader deliberately keeps its compact layout. */
+.st-key-intake {
+  min-width:0; background:white; border:1px solid var(--line); border-radius:16px;
+  padding:var(--pad); box-shadow:var(--card-shadow); gap:var(--gap);
+}
+
+.st-key-source_mode [role=radiogroup]{display:flex;align-items:center;padding:5px;gap:3px;background:#f1f1f3;border-radius:13px;border:none}
+.st-key-source_mode button[role=radio]{margin:0;background:transparent!important;color:#596176;flex:1 1 50%;height:41px;min-width:0;padding:0 3px;border:0!important;box-shadow:none!important;border-radius:9px!important}
+.st-key-source_mode button[role=radio][aria-checked=true]{background:white!important;color:#1e2640;box-shadow:0 1px 5px #1e264012!important}
+.st-key-source_mode button p:before{--icon:var(--icon-upload)}
+.st-key-source_mode button:nth-of-type(2) p:before{--icon:var(--icon-database)}
+.st-key-source_mode button p{display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:520;letter-spacing:-.22px}
+.st-key-source_mode button[aria-checked=true] p{font-weight:630}
+.st-key-source_mode button[role=radio]:after{display:none}
+.st-key-intake [data-testid=stExpander] details {border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.st-key-intake [data-testid=stExpander] summary {padding:10px 15px; min-height:46px}
+.st-key-intake summary > span {width:100%; gap:11px}
+.st-key-intake summary [data-testid=stExpanderIcon] {font-size:20px}
+.st-key-intake summary > span:after {
+  content:""; width:8px; height:8px; margin:-4px 5px 0 auto; border:solid #26364b;
+  border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.st-key-intake details[open] summary > span:after {transform:rotate(225deg); margin-top:4px}
+.st-key-intake summary p {font-size:14px; font-weight:550; letter-spacing:-.2px}
+.st-key-intake [data-testid=stEmpty], .st-key-intake [data-testid=stElementContainer]:has(> [data-testid=stEmpty]) {display:none}
+.st-key-runbar {padding-top:17px; border-top:1px solid var(--line)}
+.unchanged,.format-note {display:flex; align-items:center; gap:10px; color:var(--sub); font-size:14px}
+.dg .unchanged .glyph,.dg .format-note .glyph {width:19px; height:19px; flex:none}
+.st-key-runbar .stButton button {min-width:176px; gap:9px}
+.dg .problem {background:#fff6f4; display:flex; gap:13px; padding:16px; border-radius:12px; border:1px solid #f7d0c7; color:#973216}
+.dg .problem .glyph {flex:none; width:20px; height:20px}
+.dg .problem p {font-size:14px; line-height:1.55; margin-top:5px; overflow-wrap:anywhere}
+
+/* Supported formats and the database guide */
+.dg .formats {padding:22px var(--pad) 0; box-shadow:var(--card-shadow)}
+.dg .formats h2 {font-size:21px; letter-spacing:-.72px; font-weight:710; margin-bottom:8px}
+.dg .source-row,.dg .privacy {display:flex; align-items:center; gap:16px}
+.dg .source-row {min-height:var(--row); padding:12px 0; border-bottom:1px solid #e1e8f2}
+.dg .glyph {
+  display:inline-block; flex:none; width:24px; height:24px; background:currentColor;
+  mask:var(--icon) center / contain no-repeat;
+}
+.dg .tile {flex:none; border-radius:12px; width:46px; height:46px; display:grid; place-items:center}
+.dg .sheet {background:#dff8ec; color:#079859}
+.dg .database {background:#deedff; color:#0863ef}
+.dg .braces {background:#ffeed8; color:#f5720b}
+.dg .layers {background:#eee6ff; color:#783df3}
+.dg .source-row h3,.dg .privacy h3 {font-size:16px; font-weight:670; letter-spacing:-.42px}
+.dg .source-row p,.dg .privacy p {font-size:14px; color:var(--sub); margin:5px 0 0; line-height:1.45; letter-spacing:-.18px}
+.dg .format-note {min-height:58px; padding:14px 2px}
+.dg .privacy {margin-top:var(--gap); padding:17px var(--pad); background:#edf4ff; border-radius:15px; border:1px solid #cbdfff}
+.dg .privacy .glyph {width:35px; height:35px; color:var(--blue); flex:none}
+.dg .privacy p {margin-top:3px}
+
+/* Inspection and export views */
+.st-key-heading {margin-bottom:2px}
+
+.st-key-report_actions {gap:10px}
+.st-key-report_actions .stButton button {padding-inline:12px}
+@media(max-width:1010px){
+  .st-key-top:has(.st-key-report_actions) .product {display:none}
+}
+@media(max-width:780px) {
+  .st-key-top:has(.st-key-report_actions) {flex-wrap:wrap; row-gap:2px; padding:8px 0 12px}
+  .st-key-top:has(.st-key-report_actions) .session {display:none}
+  .st-key-top > [data-testid=stLayoutWrapper]:has(.st-key-report_actions) {flex-basis:100%!important; width:100%!important}
+  .st-key-report_actions .stButton button {min-height:34px; padding:6px 9px}
+  .st-key-report_actions .stButton button p {font-size:13px}
+}
+
+[data-testid=stTabs] [role=tablist] {gap:28px; background:none}
+[data-testid=stTabs] [role=tab] {height:45px; color:var(--sub); padding:0 1px}
+[data-testid=stTabs] [role=tab] p {font-size:14px; font-weight:600}
+[data-testid=stTabs] [role=tab][aria-selected=true] {color:var(--blue)}
+[data-testid=stTabs] [role=tabpanel] {padding-top:20px}
+[data-testid=stExpander] {background:white; border-radius:12px}
+[data-testid=stForm] {background:white; padding:20px; border:1px solid var(--line); border-radius:15px}
+[data-testid=stAlert] p {font-size:14px}
+.stApp [data-testid=stWidgetLabel] p {font-size:14px; font-weight:540}
+.stApp [data-testid=stCaptionContainer] p {font-size:13px; color:var(--sub)}
+.st-key-intake [data-testid=stFileUploaderDropzoneInstructions] span {white-space:normal; overflow-wrap:anywhere}
+@media(max-width:1080px){
+  :root {--pad:19px}
+  .stMainBlockContainer {padding-inline:24px}
+  .dg .source-row,.dg .privacy {gap:12px}
+  .dg .glyph {
+  display:inline-block; flex:none; width:24px; height:24px; background:currentColor;
+  mask:var(--icon) center / contain no-repeat;
+}
+.dg .tile {width:40px; height:40px}
+  .dg .source-row h3,.dg .privacy h3 {font-size:15px}
+  .dg .source-row p,.dg .privacy p,.unchanged,.format-note {font-size:13px}
+}
+@media(max-height:780px) and (min-width:861px) {
+  :root {--nav:60px; --drop:243px; --gap:14px; --row:64px; --pad:18px}
+  .st-key-top {margin-bottom:10px}
+  .st-key-source_mode button[role=radio] {height:54px}
+  .st-key-incoming [data-testid=stFileUploaderDropzone]:has([data-testid=stFileUploaderDropzoneInstructions]):before {background-size:auto 94px; padding-top:98px}
+  .dg .formats {padding-top:17px}
+  .dg .format-note {min-height:51px}
+  .dg .privacy {padding-block:14px}
+  .st-key-runbar {padding-top:14px}
+  .st-key-intake {padding-bottom:16px}
+}
+@media(max-width:860px){
+  .st-key-import_grid > [data-testid=stLayoutWrapper] > [data-testid=stHorizontalBlock] > [data-testid=stColumn] {width:100%!important; flex:1 1 100%!important; min-width:0!important}
+  .stMainBlockContainer {padding-inline:20px}
+  .st-key-top {margin-bottom:10px}
+  .dg .formats {padding-top:18px}
+  .dg .source-row {min-height:70px}
+}
+@media(max-width:640px){
+  :root {--pad:15px; --gap:14px; --nav:58px; --drop:250px}
+  .stMainBlockContainer {padding:0 14px 24px}
+  .st-key-top {gap:8px; margin-bottom:6px}
+  .st-key-top .dg .session {display:none}
+  .st-key-top .dg .brand {font-size:21px; gap:7px}
+  .st-key-top .shield {transform:scale(.85)}
+  .st-key-top .dg .row {flex-wrap:nowrap}
+  .stApp .st-key-guide button {gap:7px}
+  .dg h1 {font-size:28px}
+  .st-key-source_mode button[role=radio] {height:54px; gap:6px}
+  .st-key-source_mode button p {gap:6px; font-size:13px; white-space:nowrap}
+  .st-key-source_mode button p:before {width:18px; height:18px}
+  .st-key-incoming [data-testid=stFileUploaderDropzone]:has([data-testid=stFileUploaderDropzoneInstructions]):before {background-size:auto 94px; padding-top:102px; font-size:17px}
+  .st-key-incoming [data-testid=stFileUploaderDropzoneInstructions] {font-size:13px}
+  .st-key-incoming [data-testid=stFileUploaderDropzone]:has([data-testid=stFileChip]) {padding:12px}
+  .st-key-incoming [aria-label="Add files"]:after {display:none}
+  .st-key-runbar {gap:12px; flex-direction:column-reverse; align-items:stretch}
+  .st-key-runbar > [data-testid=stElementContainer],.st-key-runbar .stButton,.st-key-runbar button {width:100%!important}
+  .unchanged {justify-content:center}
+  .st-key-intake {padding-bottom:14px}
+  [data-testid=stTabs] [role=tablist] {gap:18px}
+  .st-key-report_actions {margin-top:0; gap:8px}
+  .st-key-report_actions .stButton button {padding-inline:10px}
+}
+@media(max-width:410px){
+  .st-key-source_mode button p:before {display:none}
+  .st-key-source_mode button p {font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .stApp button, .st-key-incoming [data-testid=stFileUploaderDropzone] {transition:none}
+}
+@media (min-width:641px) and (max-width:1050px) {
+  .st-key-heading [data-testid=stColumn]:first-child {flex:1 1 55%!important; min-width:0!important}
+  .st-key-heading [data-testid=stColumn]:last-child {flex:0 0 202px!important; min-width:0!important}
+}
+/* Maintain legibility for file limits and format hints. */
+.stApp .stCaption, .stApp .stCaption p, .stApp .stCaptionContainer, .stApp .stCaptionContainer p,
+.stApp [data-testid=stCaptionContainer], .stApp [data-testid=stCaptionContainer] p {
+  color:#626879; opacity:1;
+}
+.dg .hero{padding:30px 38px;border-radius:19px;color:#fff;background:#1e2640 var(--horizon) no-repeat right center / auto 100%;display:flex;justify-content:center;flex-direction:column;min-height:152px}
+.dg .hero h1{font-size:clamp(40px,4.1vw,54px);letter-spacing:-1.75px;line-height:1.1;color:#fffbf4}
+.dg .hero h1 span{color:#dc9750}
+.dg .hero p{font-size:15px;line-height:1.5;color:#e3e3e7;margin-top:9px;letter-spacing:-.15px}
+.st-key-intake .st-key-incoming [data-testid=stBaseButton-secondary]{box-shadow:none}
+.st-key-incoming [data-testid=stFileUploaderDropzone]:has([data-testid=stFileChip]){background:#fcfaf6;border-color:#e6d2b8}
+.st-key-incoming [data-testid=stFileChip]{border-color:#e4dbd0}
+.stApp .st-key-runbar button[kind=primary]:not(:disabled){background:#dc9750;color:#1e2640;border-color:#dc9750;box-shadow:none}
+.stApp .st-key-runbar button[kind=primary]:not(:disabled):hover{background:#efac68;color:#1e2640;border-color:#efac68}
+.dg .formats{padding-top:23px}
+.dg .formats h2{font-size:19px;font-weight:630;margin-bottom:6px}
+.dg .formats .tile{width:38px;height:38px;border-radius:11px}
+.dg .formats .tile .glyph{width:20px;height:20px}
+.dg .formats .source-row{gap:14px;border-bottom:1px solid #eeedef;padding:9px 0}
+.dg .formats .source-row h3{font-size:14px;font-weight:630;letter-spacing:-.26px}
+.dg .formats .source-row p{font-size:13px;line-height:1.4;margin-top:3px}
+.dg .formats .database{background:#fcead5;color:#8e521b}
+.dg .formats .layers{background:#eae7f8;color:#665291}
+.dg .formats .braces,.dg .formats .sheet{background:#e4f2e8;color:#357852}
+.dg .formats .source-row:nth-child(6) .tile{color:#444e71;background:#e6e8f0}
+.dg .formats .source-row:nth-child(7) .tile{color:#955c3e;background:#f8e9e3}
+.dg .format-note{font-size:13px;min-height:53px}
+.st-key-downloads{padding:24px;background:white;box-shadow:var(--card-shadow);border:1px solid var(--line);border-radius:16px}
+.st-key-heading{margin-top:7px}
+[data-testid=stTabs] [role=tablist]{gap:24px}
+[data-testid=stTabs] [role=tab][aria-selected=true]{border-bottom:3px solid #dc9750}
+[data-testid=stTabs] [data-baseweb=tab-highlight]{background:#dc9750}
+.stApp :is(.stDownloadButton,.stFormSubmitButton) button[data-testid*=primary]{background:#1e2640;color:white;border-color:#1e2640}
+@media(max-height:780px) and (min-width:861px){
+ .dg .hero{min-height:122px;padding:22px 32px}.dg .hero h1{font-size:45px}
+ .st-key-incoming [data-testid=stFileUploaderDropzone]:has([data-testid=stFileUploaderDropzoneInstructions]):before{background-size:auto 68px;padding-top:77px}
+ .st-key-source_mode button[role=radio]{height:38px}.dg .formats{padding-top:19px}
+}
+@media(max-width:1010px){.dg .hero{background-position:calc(100% + 65px) center}.dg .hero p{max-width:54%}.dg .formats .source-row{gap:10px}.dg .formats .source-row p{font-size:12px}}
+@media(max-width:860px){.dg .hero{padding:24px 26px;background-size:auto 125px;background-position:calc(100% + 76px) bottom}.dg .hero h1{font-size:39px}.dg .hero p{max-width:58%;font-size:14px}.st-key-import_grid [data-testid=stHorizontalBlock]:has(> [data-testid=stColumn]:first-child .st-key-intake){flex-wrap:wrap}}
+@media(max-width:640px){
+ .dg .hero{padding:20px;background-size:auto 92px;min-height:143px;background-position:calc(100% + 62px) bottom}
+ .dg .hero h1{font-size:32px;letter-spacing:-1px}
+ .dg .hero p{max-width:64%;font-size:13px;margin-top:6px;text-shadow:0 0 7px #1e2640}
+ .st-key-source_mode button[role=radio]{height:39px}.st-key-incoming [data-testid=stFileUploaderDropzone]:has([data-testid=stFileUploaderDropzoneInstructions]):before{background-size:auto 72px;padding-top:81px}
+ .st-key-source_mode button p{font-size:12px}.st-key-downloads{padding:16px}.dg .formats .source-row p{font-size:13px}
+ [data-testid=stTabs] [role=tablist]{gap:17px}
+}
+@media(max-width:640px){
+ .dg .hero{background-image:linear-gradient(90deg,#1e2640 4%,#1e2640e6 40%,transparent 74%),var(--horizon);background-size:100% 100%,auto 92px;background-position:center,calc(100% + 62px) bottom}
+}
+@media(max-width:355px){.dg .hero h1{font-size:27px}.dg .hero p{max-width:65%;font-size:12px}}

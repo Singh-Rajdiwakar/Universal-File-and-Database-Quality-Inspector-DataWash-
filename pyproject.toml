@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+tmp_path_retention_policy = "none"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 105
