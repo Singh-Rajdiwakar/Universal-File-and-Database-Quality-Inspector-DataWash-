@@ -2,7 +2,7 @@
 
 A local, single-user quality inspector for tabular files and database snapshots. The app starts empty. It reads one source into memory, applies quality rules, previews corrections on a copy and exports an audit trail. It never issues write commands against the source server. Use a read-only database account.
 
-**Windows** · Extract to a new writable directory. Run `Start_DataWash.bat`. The launcher creates a private environment, installs the pinned application dependencies and starts a loopback Streamlit server. See [START_HERE.md](START_HERE.md) for the Hinglish guide and [VERIFICATION.md](VERIFICATION.md) for test coverage.
+**Windows** · Extract to a new writable directory. Run `Start_DataWash.bat`. The launcher creates a private environment, installs the pinned application dependencies and starts a loopback Streamlit server. 
 
 **Linux or macOS** · Run `python3 launch.py` from the project root with 64-bit CPython 3.12–3.14. For a manual setup, create a virtual environment, install `requirements.txt` and run `python -m streamlit run app.py`. SQL Server needs a system ODBC driver and driver manager. Linux installations may require unixODBC. No database connection is required to inspect files.
 
@@ -127,4 +127,4 @@ Run `python -m pip install -r requirements-dev.txt` followed by `python -m pytes
 
 The local app binds to 127.0.0.1. Use trusted exports. Embedded database and document parsers run in the local application process. The project does not provide multi-user authentication, centralized authorization, a malware sandbox, high availability or a hosted service. Public or shared deployments require separate design and testing.
 
-Built by **Singh Rajdiwakar** · [Portfolio](https://rajdiwakar.tech/) · [LinkedIn](https://www.linkedin.com/in/Singh-Rajdiwakar) · [GitHub](https://github.com/Singh-Rajdiwakar) · [Email](mailto:rajdiwakar5982@gmail.com)
+Built by **Singh Rajdiwakar** · [Portfolio](https://www.rajdiwakar.tech/) · [LinkedIn](https://www.linkedin.com/in/rajdiwakar-singh-b46a762b4/) · [GitHub](https://github.com/Singh-Rajdiwakar) · [Email](mailto:rajdiwakar5982@gmail.com)
